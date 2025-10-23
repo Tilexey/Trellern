@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="task-detail-page-wrapper">
+
+    <div class="task-detail-card task-card-{{ task.status }} priority-{{ task.priority }}">
+        
+        <div class="card-header">
+            <h1 class="card-title">{{ task.name }}</h1>
+            <span class="priority-tag tag-{{ task.priority }}">{{ task.get_priority_display }}</span>
+        </div>
+        
+        <p class="detail-description">{{ task.description }}</p>
+
+        <div class="detail-meta">
+            <p><strong>Статус:</strong> <span class="status-tag status-{{ task.status }}">{{ task.get_status_display }}</span></p>
+            {% if task.tine_limit %}
+            <p><strong>Термін:</strong> <span class="icon">📅</span> {{ task.tine_limit }}</p>
+            {% endif %}
+        </div>
+
+        <div class="detail-actions-group">
+            {% if task.status == 'todo' %}
+            <form method="post" action="{% url 'change_status' task.pk 'inwork' %}">
+                {% csrf_token %}
+                <button type="submit" class="button primary-button">Взяти в роботу</button>
+            </form>
+            {% elif task.status == 'inwork' %}
+            <form method="post" action="{% url 'change_status' task.pk 'completed' %}">
+                {% csrf_token %}
+                <button type="submit" class="button primary-button">Завершити</button>
+            </form>
+            <form method="post" action="{% url 'change_status' task.pk 'todo' %}">
+                {% csrf_token %}
+                <button type="submit" class="button secondary-button">Повернути в To Do</button>
+            </form>
+            {% elif task.status == 'completed' %}
+            <form method="post" action="{% url 'change_status' task.pk 'inwork' %}">
+                {% csrf_token %}
+                <button type="submit" class="button secondary-button">Повернути в роботу</button>
+            </form>
+            {% endif %}
+            
+            <a href="{% url 'task_update' task.pk %}" class="button edit-button">Редагувати</a>
+            <a href="{% url 'task_delete' task.pk %}" class="button danger-button">Видалити</a>
+            <a href="{% url 'task_list' %}" class="button secondary-button">Назад до списку</a>
+        </div>
+    </div>
+    
+    <div class="comments-section">
+        <h2 class="section-title">Коментарі ({{ task.comments.count }})</h2>    
+        
+        <div class="comment-list">
+            {% for comment in task.comments.all %}
+                <div class="comment-item">
+                    <p class="comment-meta">
+                        <strong>{{ comment.author.username }}</strong> 
+                        <span class="comment-date">({{ comment.created_at|date:"d.m.Y H:i" }})</span>:
+                    </p>
+                    <p class="comment-content">{{ comment.content }}</p>
+                </div>
+            {% empty %}
+                <div class="no-comments-message">Немає коментарів. Будьте першим!</div>
+            {% endfor %}
+        </div>
+
+        <div class="comment-form-container"> 
+            <h3 class="form-title">Додати коментар</h3>
+            <form method="post" class="main-form">
+                {% csrf_token %}
+                {# Використовуйте form.as_p або стилізуйте поля вручну #}
+                <div class="form-field">
+                    {{ comment_form.content.label_tag }}
+                    {{ comment_form.content }}
+                </div>
+                <div class="form-actions-group">
+                    <button type="submit" class="button primary-button small-button">Додати коментар</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

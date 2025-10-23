@@ -1,0 +1,385 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Легкий кремовий фон - ЗБЕРЕЖЕНО */
+    background-color: #fcf8f3; 
+    color: #4b4b4b;
+}
+
+/* Навигационная панель */
+.navbar {
+    /* Оновлений градієнт: Більш сучасний теплий помаранчевий/теракотовий */
+    background: linear-gradient(135deg, #FF6B6B 0%, #E63946 100%); 
+    color: white;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Яскравіша тінь */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15); 
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    /* РОЗТАШУВАННЯ ЕЛЕМЕНТІВ: Лого зліва, посилання справа */
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0.8rem 2rem; /* Трохи зменшено padding */
+}
+
+.nav-logo h1 {
+    font-size: 1.8rem;
+    font-weight: 800; /* Жирніший шрифт */
+    letter-spacing: 1px;
+}
+
+/* Навігаційні посилання та користувач справа */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.2); /* Змінено прозорість */
+    transform: translateY(-1px);
+}
+
+/* Основной контент */
+.main-content {
+    max-width: 1200px;
+    margin: 80px auto 30px; /* Зменшено відступ, оскільки nav-container менший */
+    padding: 0 20px;
+}
+
+/* Контейнер задач та форм (для уніфікації) */
+.task-container, .form-card, .delete-card {
+    /* Пісочний/світло-кремовий фон */
+    background: #ffffff; 
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    /* Тонка лінія в колір акценту - оновлено колір */
+    border-bottom: 2px solid #FF6B6B; 
+}
+
+.task-header h2 {
+    color: #333;
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+
+/* Кнопки */
+.btn-primary {
+    /* Основний теплий колір - оновлено градієнт */
+    background: linear-gradient(135deg, #FF6B6B 0%, #E63946 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(230, 57, 70, 0.5); /* Оновлено тінь */
+}
+
+/* ОНОВЛЕННЯ: Кнопки всередині карточок */
+.btn-small {
+    /* Теплий середній колір */
+    background: #457B9D; /* Свіжий синій колір для контрасту */
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.btn-small:hover {
+    background: #1D3557;
+}
+
+.btn-danger {
+    /* Насичений червоний/бордовий */
+    background: #E63946; 
+}
+
+.btn-cancel {
+    /* М'який коричнево-сірий */
+    background: #a1887f; 
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+.btn-cancel:hover {
+    background: #8d6e63;
+    color: white;
+}
+
+/* Колонки задач */
+.task-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.task-column {
+    /* Зробимо фон більш нейтральним */
+    background: #fdfdfd; 
+    border-radius: 10px;
+    padding: 1rem; /* Трохи менший padding */
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.02); /* Легка внутрішня тінь */
+}
+
+.column-title {
+    text-align: center;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem; /* Збільшено шрифт */
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2); /* Більш виразна тінь */
+}
+
+.column-title.todo {
+    /* Насичений Червоний */
+    background: #E63946;
+}
+
+.column-title.inwork {
+    /* Глибокий Синій */
+    background: #457B9D;
+}
+
+.column-title.completed {
+    /* Свіжий Зелений */
+    background: #2A9D8F;
+}
+
+/* Карточки задач - ОСНОВНЕ ОНОВЛЕННЯ */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.task-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem; /* Збільшено padding */
+    /* Більш виразна тінь */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+    border-left: 5px solid; 
+    transition: transform 0.2s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-card:hover {
+    transform: translateY(-4px); /* Більш виражений підйом */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Кольори пріоритетів - ОНОВЛЕНО */
+.task-card.priority-high {
+    border-left-color: #E63946; /* Насичений червоний */
+}
+
+.task-card.priority-medium {
+    border-left-color: #F4A261; /* Теплий оранжевий */
+}
+
+.task-card.priority-low {
+    border-left-color: #2A9D8F; /* Свіжий зелений */
+}
+
+.task-card.completed-task {
+    opacity: 0.8;
+    background: #f0f0f0; /* Світло-сірий для завершених */
+    text-decoration: line-through;
+    box-shadow: none;
+    transform: none;
+}
+/* Прибрано line-through для вмісту, щоб виглядало чистіше */
+.task-card.completed-task .task-description,
+.task-card.completed-task .task-deadline,
+.task-card.completed-task .task-header h4 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+
+.task-card .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.7rem;
+    padding: 0;
+    border: none;
+}
+
+.task-card .task-header h4 {
+    margin: 0;
+    color: #1D3557; /* Темно-синій для заголовка */
+    flex: 1;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.priority-badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.7rem; /* Трохи менше */
+    font-weight: bold;
+    color: white;
+    min-width: 65px;
+    text-align: center;
+}
+
+.priority-badge.high {
+    background: #E63946;
+}
+
+.priority-badge.medium {
+    background: #F4A261;
+}
+
+.priority-badge.low {
+    background: #2A9D8F;
+}
+
+.task-description {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+}
+
+.task-deadline {
+    color: #457B9D; /* Синій для дедлайну */
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* ОНОВЛЕННЯ: Кнопки дій всередині картки */
+.task-actions {
+    display: flex;
+    gap: 0.5rem; /* Зменшено gap */
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+    border-top: 1px dashed #eee;
+}
+/* ... (інші стилі залишаються без змін) ... */
+
+/* Стили для пользователя и аутентификации */
+.nav-user {
+    color: white;
+    padding: 0.5rem 1rem;
+    background: rgba(0,0,0,0.1);
+    border-radius: 5px;
+    margin-left: 0.5rem; /* Змінено відступ */
+    font-weight: 500;
+}
+
+/* Стилі для кнопки виходу */
+.nav-link-btn {
+    background: none;
+    border: none;
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+    font-family: inherit;
+    font-weight: 500;
+}
+
+.nav-link-btn:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+
+/* Адаптивність */
+@media (max-width: 992px) {
+    .task-columns {
+        /* Перехід на 2 колонки на середніх екранах */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .task-columns {
+        /* Одна колонка на мобільних */
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-container {
+        /* Змінено flex-direction на row, щоб лого та посилання були окремими лініями, але у row */
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        margin-top: 120px; /* Більше місця через дві лінії навігації */
+        padding: 0 15px;
+    }
+    
+    .nav-logo, .nav-links {
+        width: 100%;
+        text-align: center;
+    }
+
+    .task-container, .form-card, .delete-card {
+        padding: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}

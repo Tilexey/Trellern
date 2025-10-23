@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="task-header" style="border-bottom: none;">
+            <h2 style="font-size: 2.5rem; text-align: center; width: 100%; color: #E63946;">
+                Ласкаво просимо до MiTisk 🚀
+            </h2>
+        </div>
+
+        <p style="font-size: 1.15rem; color: #666; text-align: center; margin-bottom: 3rem; line-height: 1.6;">
+            MiTisk — це ваш персональний та простий Kanban-додаток для ефективного керування щоденними завданнями та проєктами.
+        </p>
+
+        <div class="task-columns" style="grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+            <div class="task-column" style="padding: 2rem; background: #fff8f5; border: 1px solid #f09e7d40;">
+                <h3 class="column-title" style="background: #457B9D; margin-bottom: 1.5rem;">Чому MiTisk?</h3>
+                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
+                    <li style="font-size: 1rem; color: #4b4b4b; font-weight: 500;">
+                        <span style="color: #E63946; font-size: 1.2rem; margin-right: 8px;">★</span>
+                        **Простота.** Візуалізуйте свій робочий процес: Виконати, В процесі, Виконанні.
+                    </li>
+                    <li style="font-size: 1rem; color: #4b4b4b; font-weight: 500;">
+                        <span style="color: #E63946; font-size: 1.2rem; margin-right: 8px;">★</span>
+                        **Кольорові Пріоритети.** Легко визначайте важливість (High, Medium, Low) завдань.
+                    </li>
+                    <li style="font-size: 1rem; color: #4b4b4b; font-weight: 500;">
+                        <span style="color: #E63946; font-size: 1.2rem; margin-right: 8px;">★</span>
+                        **Швидке керування статусом.** Переміщуйте завдання між колонками одним кліком.
+                    </li>
+                    <li style="font-size: 1rem; color: #4b4b4b; font-weight: 500;">
+                        <span style="color: #E63946; font-size: 1.2rem; margin-right: 8px;">★</span>
+                        **Мобільна адаптивність.** Керуйте завданнями з будь-якого пристрою.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="task-column" style="padding: 2rem; background: #fff8f5; border: 1px solid #f09e7d40;">
+                <h3 class="column-title" style="background: #2A9D8F; margin-bottom: 1.5rem;">Почніть зараз!</h3>
+                <ol style="padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1rem; color: #4b4b4b;">
+                    <li style="font-size: 1rem; font-weight: 500;">
+                        **Зареєструйтесь / Увійдіть.** Якщо ви новий користувач, <a href="{% url 'register' %}" style="color: #E63946; text-decoration: none; font-weight: 600;">створіть акаунт</a>.
+                    </li>
+                    <li style="font-size: 1rem; font-weight: 500;">
+                        **Створіть Завдання.** Перейдіть до <a href="{% url 'task_list' %}" style="color: #E63946; text-decoration: none; font-weight: 600;">Завдання</a> та натисніть "Додати завдання".
+                    </li>
+                    <li style="font-size: 1rem; font-weight: 500;">
+                        **Визначте Пріоритет.** Встановіть термін виконання та пріоритет.
+                    </li>
+                    <li style="font-size: 1rem; font-weight: 500;">
+                        **Керуйте.** Переміщуйте завдання між колонками Виконати → В процесі → Виконанні, та досягайте своїх цілей!
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="{% url 'task_list' %}" class="btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">
+                Перейти до завдань →
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

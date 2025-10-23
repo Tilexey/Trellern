@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="list-container">
+    <h1 class="page-title">Список усіх завдань</h1>
+    {% for task in tasks %}
+    <div class="list-item">
+        <p>{{ task.name }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

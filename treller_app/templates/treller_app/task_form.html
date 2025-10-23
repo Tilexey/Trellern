@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-page-wrapper">
+    <div class="form-card">
+        <h2 class="form-title">Створити/Редагувати завдання</h2>
+        
+        <form method="post" class="main-form">
+            {% csrf_token %}
+            
+            <div class="form-field">
+                <label for="id_name" class="form-label required-label">Назва завдання:</label>
+                <input type="text" name="name" id="id_name" class="form-input" required maxlength="99" value="{{ form.name.value|default:'' }}">
+            </div>
+            
+            <div class="form-field">
+                <label for="id_description" class="form-label">Опис:</label>
+                <textarea name="description" id="id_description" class="form-textarea" rows="4">{{ form.description.value|default:'' }}</textarea>
+            </div>
+            
+            <div class="form-row-grid">
+                <div class="form-field">
+                    <label for="id_priority" class="form-label">Пріоритет:</label>
+                    <select name="priority" id="id_priority" class="form-select">
+                        <option value="low" {% if form.priority.value == 'low' %}selected{% endif %}>Low</option>
+                        <option value="medium" {% if form.priority.value == 'medium' or not form.priority.value %}selected{% endif %}>Medium</option>
+                        <option value="high" {% if form.priority.value == 'high' %}selected{% endif %}>High</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="id_tine_limit" class="form-label">Термін виконання:</label>
+                    <input type="date" name="tine_limit" id="id_tine_limit" class="form-input" value="{{ form.tine_limit.value|default:'' }}">
+                </div>
+            </div>
+            
+            <div class="form-actions-group">
+                <button type="submit" class="button primary-button">Зберегти завдання</button>
+                <a href="{% url 'task_list' %}" class="button secondary-button">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+    <div class="auth-card">
+        <h2 class="auth-title">Ви вийшли з системи</h2>
+        <p class="card-text">Дякуємо, що скористалися нашим сервісом!</p>
+        <div class="auth-footer-actions">
+            <a href="{% url 'login' %}" class="button primary-button">Увійти знову</a>
+            <a href="{% url 'task_list' %}" class="button secondary-button">На головну</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
